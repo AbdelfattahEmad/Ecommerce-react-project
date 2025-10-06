@@ -1,4 +1,5 @@
 import './App.css'
+
 import React from 'react';
 import { Route, Routes   } from 'react-router-dom';
 import Home from './routes/Home';
@@ -23,14 +24,16 @@ import { Info } from './Pages/profile/Info';
 import Requests from './Pages/profile/Requests';
 import Favorate from './Pages/profile/Favorate';
 import SubCategories from './Pages/Categories/SubCategories';
+import '../i18n';
+
 
 
 
 
 function App() {
   const [loading, setLoading] = useState(true);
-  const [data, setData] = useState(null);
-
+  
+  const [data, setData] = useState(null); 
 
 
   
@@ -47,7 +50,6 @@ function App() {
   return (
     <>
 
-
 {loading && <FullPageLoader />}
 
     <Routes>
@@ -58,8 +60,6 @@ function App() {
         <Route path="products" element={<Products />} />
         <Route path="category" element={<Categories />} />
         <Route path="/subCategories" element={<SubCategories />} />
-
-        
         <Route path="contactus" element={<ContactUs />} />
         <Route path="productDetails" element={<ProductDetails />} />
         <Route path="cart" element={<Cart />} />
@@ -69,9 +69,6 @@ function App() {
         <Route index element={<Info />} />
         <Route path='requests' element={<Requests />} />
         <Route path='favorates' element={<Favorate />} />
-
-
-
 
        </Route>
       </Route>

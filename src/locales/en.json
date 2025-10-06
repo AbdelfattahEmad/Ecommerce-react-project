@@ -1,5 +1,19 @@
 {
-    "title": "Welcome to my website",
-    "about": "About us"
+    "welcome": "Welcome to my website",
+    "about": "About us",
+    "Headone":"Head one ",
+    "Home":"Home",
+    "category":"category",
+    "products":"products",
+    "About":"About us",
+    "contactus":"Contact Us",
+    "search":"search..."
+
+
+
+
+
+
+
   }
   

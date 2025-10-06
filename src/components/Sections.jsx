@@ -1,18 +1,28 @@
 import React, { useEffect, useState } from "react";
 import "../assets/styles/_Home.scss";
 import { Link } from "react-router-dom";
+import axios from "axios";
 
 import left from "../../public/images/left.svg";
 import ProductCard from "./ProductCard";
 import SwiperComponent from "./SwiperComponent";
 import DowenloadApp from "./app";
+import { useQuery } from "@tanstack/react-query";
 
 const Sections = () => {
-  const GetProducts = "https://fakestoreapi.com/products";
   const [products, setProducts] = useState([]);
-  useEffect(() => {
-    fetch(GetProducts).then(res => res.json()).then(data => setProducts(data));
-  }, []);
+
+  const GetProducts = async () => {
+    const res = await axios.get("https://fakestoreapi.com/products");
+    setProducts(res.data);
+  };
+
+  const dataQuery = useQuery({
+    queryKey: ["products"],
+    queryFn: GetProducts
+  });
+
+  console.log(dataQuery);
 
   return (
     <section className="Home_sections">

@@ -87,7 +87,7 @@ const ContactUs = () => {
             </div>
           </div>
           <div className="col-12 m-auto">
-            <MapComponent />
+            {/* <MapComponent /> */}
           </div>
         </div>
       </div>

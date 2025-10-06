@@ -52,7 +52,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 60px;
+  gap: 30px;
   li {
     .Link {
       color: #000;
@@ -116,7 +116,6 @@
     border-radius: 8px;
     position: relative;
     cursor: pointer;
-    
 
     span {
       font-size: 12px;

@@ -7,10 +7,13 @@ import bell from "../../public/images/bell.svg";
 import cart from "../../public/images/cart.svg";
 import user from "../../public/images/user.svg";
 import lang from "../../public/images/lang.svg";
-
 import Dropdown from "react-bootstrap/Dropdown";
+import { useLanguage } from "../../LanguageContext";
+import { useTranslation } from "react-i18next";
 
 const Navbar = () => {
+  const { changeLanguage } = useLanguage();
+  const { t } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -47,27 +50,27 @@ const Navbar = () => {
         <ul className={`nav-links ${isMenuOpen ? "active" : ""}`}>
           <li>
             <Link to="/" className="Link 800">
-              الرئيسيه
+              {t("Home")}
             </Link>
           </li>
           <li>
             <Link to="category" className="Link">
-              الاقسام
+              {t("category")}
             </Link>
           </li>
           <li>
             <Link to="products" className="Link">
-              المنتجات
+              {t("products")}
             </Link>
           </li>
           <li>
             <Link to="About" className="Link">
-              من نحن
+              {t("About")}
             </Link>
           </li>
           <li>
             <Link to="contactus" className="Link">
-              تواصل معنـا{" "}
+              {t("contactus")}
             </Link>
           </li>
         </ul>
@@ -81,8 +84,14 @@ const Navbar = () => {
                 </Dropdown.Toggle>
 
                 <Dropdown.Menu>
-                  <Dropdown.Item href="#/action-1">En</Dropdown.Item>
-                  <Dropdown.Item href="#/action-2">Ar </Dropdown.Item>
+                  <Dropdown.Item href="#/action-1">
+                    <button onClick={() => changeLanguage("en")}>EN</button>
+                  </Dropdown.Item>
+                  <Dropdown.Item href="#/action-2">
+                    {" "}<button onClick={() => changeLanguage("ar")}>
+                      AR
+                    </button>
+                  </Dropdown.Item>
                 </Dropdown.Menu>
               </Dropdown>
             </div>

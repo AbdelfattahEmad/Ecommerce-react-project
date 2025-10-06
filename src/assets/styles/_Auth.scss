@@ -158,6 +158,15 @@
       font-weight: 400;
     }
   }
+
+  input {
+    border: 1px solid #eee;
+    border-radius: 5px;
+    padding: 10px;
+    width: 100%;
+    margin-bottom: 10px;
+    display: block;
+  }
 }
 
 .otp-inputs {
@@ -179,4 +188,12 @@
     width: 45px;
     height: 45px;
   }
+}
+
+.Error {
+  padding: 10px;
+  color: red;
+  font-size: 16px;
+  font-weight: 500;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }

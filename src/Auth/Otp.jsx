@@ -1,6 +1,6 @@
-import React, { useState } from "react";
-import Button from "../inputs/Button.jsx";
+import React, { useState, useRef } from "react";
 import ottp from "../../public/images/ottp.svg";
+import { useForm, Controller } from "react-hook-form";
 
 const OTPPage = () => {
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
@@ -20,14 +20,23 @@ const OTPPage = () => {
     }
   };
 
-  // handle submit
-  const handleSubmit = () => {
-    const otpCode = otp.join("");
-    if (otpCode.length === 4) {
-      console.log("OTP Code:", otpCode);
-      // هنا يمكنك إرسال OTP للتحقق
-    } else {
-      setError("يرجى إدخال رمز OTP كاملاً.");
+  //usefrom hoook
+  const { control, handleSubmit } = useForm({
+    defaultValues: {
+      otp: ["", "", "", ""] // 4 خانات
+    }
+  });
+
+  const onSubmit = data => {
+    const otpValue = data.otp.join("");
+    console.log("OTP:", otpValue);
+  };
+
+  const inputsRef = useRef([]);
+
+  const focusNext = index => {
+    if (inputsRef.current[index + 1]) {
+      inputsRef.current[index + 1].focus();
     }
   };
 
@@ -35,7 +44,7 @@ const OTPPage = () => {
     <div className="otp-container">
       <div className="container">
         <div className="row m-auto">
-          <div className="col-12">
+          <div className="col-10">
             <div className="image">
               <img src={ottp} alt="otp" />
               <p className="Otp_advice">
@@ -44,21 +53,52 @@ const OTPPage = () => {
             </div>
           </div>
 
-          <div className="col-12">
-            <div className="otp-inputs">
-              {otp.map((value, index) =>
-                <input
-                  key={index}
-                  type="text"
-                  id={`otp-input-${index}`}
-                  value={value}
-                  onChange={e => handleChange(e, index)}
-                  maxLength={1}
-                  autoFocus={index === 0}
-                />
-              )}
-            </div>
-            <Button label="تسجيل الدخول" onClick={handleSubmit} />
+          <div className="col-10">
+            <form onSubmit={handleSubmit(onSubmit)}>
+              <div
+                className="input-control"
+                style={{
+                  display: "flex",
+                  gap: "10px",
+                  justifyContent: "center"
+                }}
+              >
+                {Array.from({ length: 5 }, (_, index) =>
+                  <Controller
+                    key={index}
+                    name={`otp.${index}`}
+                    control={control}
+                    rules={{ required: true, maxLength: 1, minLength: 1 }}
+                    render={({ field }) =>
+                      <input
+                        {...field}
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={1}
+                        ref={el => (inputsRef.current[index] = el)}
+                        style={{
+                          width: "40px",
+                          height: "40px",
+                          textAlign: "center",
+                          fontSize: "20px"
+                        }}
+                        onChange={e => {
+                          const value = e.target.value.replace(/\D/g, ""); // إزالة أي شيء غير رقم
+                          field.onChange(value);
+
+                          if (value && index < 3) {
+                            focusNext(index); // تحرك للـ input اللي بعده
+                          }
+                        }}
+                      />}
+                  />
+                )}
+              </div>
+
+              <button type="submit" className="btn primary">
+                تحقق
+              </button>
+            </form>
           </div>
         </div>
       </div>
