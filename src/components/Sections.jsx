@@ -2,6 +2,10 @@ import React, { useEffect, useState } from "react";
 import "../assets/styles/_Home.scss";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import Onlinegroceryshopping from "../../public/images/Onlinegroceryshopping.jpg";
+import offShopping from "../../public/images/offShopping.jpg";
+
+import { useTranslation } from "react-i18next";
 
 import left from "../../public/images/left.svg";
 import ProductCard from "./ProductCard";
@@ -22,10 +26,33 @@ const Sections = () => {
     queryFn: GetProducts
   });
 
-  console.log(dataQuery);
-
   return (
+
+
+
     <section className="Home_sections">
+      {/*Types Section Cards */}
+
+      {/* <div className="container">
+        <div className="shopping_Types">
+          <div className="row">
+            <div className="col-12 col-lg-6">
+              <div className="Types_Card">
+                <img src={Onlinegroceryshopping} alt="" />
+                <h3 className="Types_name">names</h3>
+              </div>
+            </div>
+
+            <div className="col-12 col-lg-6">
+              <div className="Types_Card">
+                <img src={offShopping} alt="" />
+                <h3 className="Types_name">names</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> */}
+
       {/* Category Main Section Cards */}
       <div
         style={{
@@ -84,6 +111,9 @@ const Sections = () => {
         </div>
       </div>
     </section>
+    
+
+
   );
 };
 

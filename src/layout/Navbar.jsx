@@ -85,10 +85,18 @@ const Navbar = () => {
 
                 <Dropdown.Menu>
                   <Dropdown.Item href="#/action-1">
-                    <button onClick={() => changeLanguage("en")}>EN</button>
+                    <button
+                      className="btn_lng"
+                      onClick={() => changeLanguage("en")}
+                    >
+                      EN
+                    </button>
                   </Dropdown.Item>
                   <Dropdown.Item href="#/action-2">
-                    {" "}<button onClick={() => changeLanguage("ar")}>
+                    {" "}<button
+                      className="btn_lng"
+                      onClick={() => changeLanguage("ar")}
+                    >
                       AR
                     </button>
                   </Dropdown.Item>
@@ -123,7 +131,9 @@ const Navbar = () => {
           <Link to="/login" className="User">
             <img src={user} alt="user" />
             <div className="user-info">
-              <h3>تسجيـل الدخـول </h3>
+              <h3>
+                {t("user")}
+              </h3>
             </div>
           </Link>
         </div>

@@ -1,5 +1,4 @@
 import React from "react";
-import Search from "../inputs/SearchInputs";
 import { useTranslation } from "react-i18next";
 
 const Header = () => {
@@ -8,7 +7,6 @@ const Header = () => {
   return (
     <section className="Header_section">
       <div className="content">
-        <Search />
         <div className="title">
           <h1>
             {t("Headone")}

@@ -687,3 +687,17 @@
     }
   }
 }
+
+//Types Section
+.shopping_Types {
+  padding: 20px;
+  .Types_Card {
+    width: 250px;
+    img {
+      width: 100%;
+    }
+    h3 {
+      text-align: center;
+    }
+  }
+}

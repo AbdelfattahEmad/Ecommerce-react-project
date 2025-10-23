@@ -56,9 +56,12 @@
   gap: 25px;
   padding: 45px;
   max-width: 100%;
+  .Input_group {
+    width: 100%;
+  }
   h1 {
     font-weight: 800;
-    font-size: 38px;
+    font-size: 30px;
     text-align: start;
     color: #777777;
   }

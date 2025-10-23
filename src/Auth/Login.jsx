@@ -15,7 +15,6 @@ const Login = () => {
 
   return (
     <form className="Login_section" onSubmit={handleSubmit(onSubmit)}>
-      <h1>اهلا بـك..!</h1>
       <h3>سجل الدخول في موقعنا و اطلب الآن ..</h3>
 
       <div className="Input_group">
