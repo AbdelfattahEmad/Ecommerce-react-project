@@ -10,7 +10,7 @@ const Newsletter = () => {
           احصل علي خصم يصل الى <span>20%</span>
         </h2>
         <Link to="contactus" className="Contact_Us">
-          {" "}contact us
+          {" "}contact uss
         </Link>
       </div>
     </section>
